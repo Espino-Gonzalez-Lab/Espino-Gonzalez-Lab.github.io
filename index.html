@@ -6,10 +6,12 @@
 <title>Espino-Gonzalez Lab</title>
 <meta name="claude:search" content="Preview of a bilingual English and Spanish academic research group website about skeletal muscle biology and metabolism. Visitors switch language, browse pages for research themes, publications, team, open postdoc positions, news and contact. Clean university-blue design with a portrait hero and campus photo, like a university lab homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#111827,#e8edf5);--mut:light-dark(#4b5563,#a7b2c4);--blue:#0e58a6;--deep:light-dark(#0b3f7a,#0d2a52);--tint:light-dark(#eef4fb,#111c2f);--acc:#ff5a3c;--line:light-dark(#dbe3ee,#22304a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light dark;--blue:#0e58a6;--acc:#ff5a3c;--bg:#ffffff;--ink:#111827;--mut:#4b5563;--deep:#0b3f7a;--tint:#eef4fb;--line:#dbe3ee}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--ink:#e8edf5;--mut:#a7b2c4;--deep:#0d2a52;--tint:#111c2f;--line:#22304a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1220;--ink:#e8edf5;--mut:#a7b2c4;--deep:#0d2a52;--tint:#111c2f;--line:#22304a}:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
@@ -31,7 +33,7 @@ nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);
 nav a:hover{background:var(--tint)}nav a[aria-current]{color:var(--blue);background:var(--tint)}
 .lang{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-section.view{display:none}section.view.on{display:block}
+section.view{display:none}section.view.on,html:not(.js) #v-home{display:block}
 .hero{background:var(--blue);color:#fff}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:end}
 .hero p{font-size:clamp(17px,1.6vw,19px);color:#dce9f8}
@@ -257,7 +259,7 @@ const P=[
  `${me}, Muñoz-Daw MJ, Candia-Lujan R. Effects of ingesting carbohydrate-protein supplements during exercise on endurance performance: a systematic review. <i>Nutr Hosp.</i> 2015;32(5):1926–1935.`];
 document.getElementById('pubs').innerHTML=P.map(p=>`<li>${p}</li>`).join('');
 
-const root=document.documentElement;
+const root=document.documentElement;root.classList.add('js');
 const setL=l=>{root.dataset.l=l;root.lang=l;try{localStorage.setItem('lab-lang',l)}catch(e){}};
 let saved=null;try{saved=localStorage.getItem('lab-lang')}catch(e){}
 setL(saved||((navigator.language||'').startsWith('es')?'es':'en'));
