@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espino-Gonzalez Lab</title>
+<meta name="claude:search" content="Preview of a bilingual English and Spanish academic research group website about skeletal muscle biology and metabolism. Visitors switch language, browse pages for research themes, publications, team, open postdoc positions, news and contact. Clean university-blue design with a portrait hero and campus photo, like a university lab homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1220);--ink:light-dark(#111827,#e8edf5);--mut:light-dark(#4b5563,#a7b2c4);--blue:#0e58a6;--deep:light-dark(#0b3f7a,#0d2a52);--tint:light-dark(#eef4fb,#111c2f);--acc:#ff5a3c;--line:light-dark(#dbe3ee,#22304a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+html[data-l=en] [lang=es],html[data-l=es] [lang=en]{display:none!important}
+img{max-width:100%;display:block}
+a{color:var(--blue)}:root[data-theme=dark] a{color:#7fb4ef}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#7fb4ef}}
+h1,h2,h3{line-height:1.08;margin:0 0 .5em;font-weight:700;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,40px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.brand{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);margin-right:auto}
+.brand b{font-size:20px;line-height:1.1}.brand span{font-size:14px;color:var(--mut)}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a{padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:500;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:var(--tint)}nav a[aria-current]{color:var(--blue);background:var(--tint)}
+.lang{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:0 16px;min-height:44px;font:600 15px/1 inherit;font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section.view{display:none}section.view.on{display:block}
+.hero{background:var(--blue);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero p{font-size:clamp(17px,1.6vw,19px);color:#dce9f8}
+.hero img{border-radius:14px 14px 0 0;width:100%;max-width:520px;justify-self:end}
+.hero .txt{padding-bottom:clamp(24px,4vw,56px)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;background:#fff;color:var(--blue)!important}
+.btn.a{background:var(--acc);color:#fff!important}
+.btn.o{background:transparent;color:#fff!important;border:1.5px solid #ffffff99}
+.ior{background:var(--deep);color:#fff}
+.ior .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ior img.ph{border-radius:14px}
+.ior p{color:#d6e2f2}
+.logo{max-width:320px;margin-bottom:20px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px}
+.card{border-top:3px solid var(--blue);padding-top:16px}
+.card .d{color:var(--mut);font-size:15px}
+.kicker{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:6px}
+.themes{display:grid;gap:0;counter-reset:t}
+.theme{display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+.theme::before{counter-increment:t;content:counter(t);font-size:40px;font-weight:700;color:var(--blue);line-height:1}
+.theme p{margin:0;color:var(--mut)}
+.collab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px;margin-top:16px}
+.collab div{background:var(--tint);padding:16px;border-radius:12px;font-weight:600}
+.collab small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.pubs{padding-left:1.4em}.pubs li{margin-bottom:14px}
+.hl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;margin:16px 0 40px}
+.hl div{background:var(--tint);border-radius:14px;padding:20px}
+.hl b{display:block;margin-bottom:8px;line-height:1.3}
+.hl span{display:block;font-size:14px;color:var(--mut);margin-bottom:8px}
+.team{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:start}
+.team img{border-radius:14px}
+.job{border:1px solid var(--line);border-left:6px solid var(--acc);border-radius:14px;padding:clamp(20px,3vw,32px);margin-top:20px}
+.job dl{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:10px 20px;margin:16px 0 0}
+.job dt{font-weight:700}.job dd{margin:0}
+.tag{display:inline-block;background:var(--acc);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:10px}
+.post{max-width:760px}.post .meta{color:var(--mut);font-size:15px;margin-bottom:12px}
+.cite{background:var(--tint);padding:16px;border-radius:12px;font-size:15px}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.contact div{background:var(--tint);padding:20px;border-radius:14px}
+.contact b{display:block;color:var(--mut);font-size:14px;font-weight:600}
+footer{background:var(--blue);color:#dce9f8;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer img{max-width:300px}
+.note{font-size:14px;color:var(--mut)}
+@media(max-width:760px){.hero .wrap,.ior .wrap,.team{grid-template-columns:minmax(0,1fr)}.hero img{justify-self:center}.job dl{grid-template-columns:minmax(0,1fr)}.job dd{margin-bottom:8px}header .wrap{gap:8px}nav a{padding:8px 9px;font-size:14px}}
+@media(prefers-reduced-motion:no-preference){a,button{transition:background .15s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="#home"><b>Espino-Gonzalez Lab</b><span lang="en">Muscle Biology &amp; Metabolism</span><span lang="es">Biología Muscular y Metabolismo</span></a>
+  <nav id="nav">
+    <a href="#home"><span lang="en">Home</span><span lang="es">Inicio</span></a>
+    <a href="#research"><span lang="en">Research</span><span lang="es">Investigación</span></a>
+    <a href="#publications"><span lang="en">Publications</span><span lang="es">Publicaciones</span></a>
+    <a href="#team"><span lang="en">Team</span><span lang="es">Equipo</span></a>
+    <a href="#join"><span lang="en">Join us</span><span lang="es">Únete</span></a>
+    <a href="#news"><span lang="en">News</span><span lang="es">Noticias</span></a>
+    <a href="#contact"><span lang="en">Contact</span><span lang="es">Contacto</span></a>
+  </nav>
+  <button class="lang" id="lang" type="button" aria-label="Switch language / Cambiar idioma"><span lang="en">Español</span><span lang="es">English</span></button>
+</div></header>
+
+<main>
+<section class="view" id="v-home">
+  <div class="hero band" style="padding-bottom:0"><div class="wrap">
+    <div class="txt">
+      <h1 lang="en">Understanding how muscle wastes, weakens and regenerates, to improve muscle and metabolic health.</h1>
+      <h1 lang="es">Entendemos cómo el músculo se atrofia, se debilita y se regenera, para mejorar la salud muscular y metabólica.</h1>
+      <p lang="en">We are a research group at the Institute for Obesity Research (IOR), Tecnológico de Monterrey, Mexico, led by Dr. Ever Espino-Gonzalez. We study why skeletal muscle loses size and strength in conditions such as diabetes, obesity and heart failure, and how treatments, diet and exercise can help it recover.</p>
+      <p lang="es">Somos un grupo de investigación del Instituto de Investigación sobre Obesidad (IOR) del Tecnológico de Monterrey, México, dirigido por el Dr. Ever Espino-Gonzalez. Estudiamos por qué el músculo esquelético pierde masa y fuerza en condiciones como la diabetes, la obesidad y la insuficiencia cardiaca, y cómo los tratamientos, la dieta y el ejercicio pueden ayudarlo a recuperarse.</p>
+      <div class="btns">
+        <a class="btn" href="#research"><span lang="en">Our research</span><span lang="es">Nuestra investigación</span></a>
+        <a class="btn a" href="#join"><span lang="en">Join us</span><span lang="es">Únete</span></a>
+        <a class="btn o" href="#news"><span lang="en">Latest news</span><span lang="es">Noticias recientes</span></a>
+      </div>
+    </div>
+    <img src="img/portrait-home.jpg" alt="Dr. Ever Espino-Gonzalez">
+  </div></div>
+
+  <div class="band"><div class="wrap">
+    <div class="kicker"><span lang="en">Latest</span><span lang="es">Lo más reciente</span></div>
+    <div class="grid3">
+      <div class="card"><div class="d">2026 · <span lang="en">New paper</span><span lang="es">Nuevo artículo</span></div>
+        <h3><a href="#news"><span lang="en">How NAD+ metabolism shapes muscle function through ADP-ribosylation</span><span lang="es">Cómo el metabolismo del NAD+ influye en la función muscular a través de la ADP-ribosilación</span></a></h3>
+        <div class="d">Cell Reports</div></div>
+      <div class="card"><div class="d"><span lang="en">Open position</span><span lang="es">Vacante abierta</span></div>
+        <h3><a href="#join"><span lang="en">Fully funded postdoc: single-nucleus transcriptomics and population genomics</span><span lang="es">Posdoc con financiamiento completo: transcriptómica de núcleo único y genómica poblacional</span></a></h3>
+        <div class="d"><span lang="en">1 year, extendable to 2</span><span lang="es">1 año, extensible a 2</span></div></div>
+      <div class="card"><div class="d"><span lang="en">Funding</span><span lang="es">Financiamiento</span></div>
+        <h3><span lang="en">EFSD and Lilly Young Investigator Research Award</span><span lang="es">Premio EFSD y Lilly para Investigadores Jóvenes</span></h3>
+        <div class="d">2025–2026</div></div>
+    </div>
+  </div></div>
+
+  <div class="ior band"><div class="wrap">
+    <div>
+      <h2 lang="en">Part of the Institute for Obesity Research</h2>
+      <h2 lang="es">Parte del Instituto de Investigación sobre Obesidad</h2>
+      <p lang="en">Our lab works within the Institute for Obesity Research at Tecnológico de Monterrey, alongside colleagues studying obesity and metabolic disease from many angles.</p>
+      <p lang="es">Nuestro laboratorio forma parte del Instituto de Investigación sobre Obesidad del Tecnológico de Monterrey, junto a colegas que estudian la obesidad y las enfermedades metabólicas desde muchos enfoques.</p>
+    </div>
+    <figure style="margin:0"><img class="ph" src="img/group.jpg" alt="IOR colleagues at Tecnológico de Monterrey">
+      <figcaption class="note" style="color:#b9cbe3;margin-top:8px"><span lang="en">Colleagues at the Institute for Obesity Research, Tecnológico de Monterrey.</span><span lang="es">Colegas del Instituto de Investigación sobre Obesidad, Tecnológico de Monterrey.</span></figcaption></figure>
+  </div></div>
+</section>
+
+<section class="view" id="v-research"><div class="band"><div class="wrap">
+  <h1><span lang="en">Research</span><span lang="es">Investigación</span></h1>
+  <p lang="en">Skeletal muscle makes up about 40% of body mass and is central to movement and to how the body handles carbohydrates and fat. When muscle wastes or weakens, quality of life and metabolic health decline. We combine animal models, human muscle biopsies and multi-omics to understand how muscle cells communicate and control gene expression as muscle remodels in health and disease.</p>
+  <p lang="es">El músculo esquelético representa cerca del 40% de la masa corporal y es clave para el movimiento y para cómo el cuerpo utiliza los carbohidratos y la grasa. Cuando el músculo se atrofia o se debilita, disminuyen la calidad de vida y la salud metabólica. Combinamos modelos animales, biopsias de músculo humano y enfoques multiómicos para entender cómo se comunican las células musculares y cómo regulan la expresión génica durante la remodelación del músculo en la salud y la enfermedad.</p>
+  <div class="themes" id="themes"></div>
+  <h2 style="margin-top:48px"><span lang="en">Collaborators</span><span lang="es">Colaboradores</span></h2>
+  <div class="collab" id="collab"></div>
+  <p style="margin-top:24px"><b><span lang="en">Funding:</span><span lang="es">Financiamiento:</span></b> <span lang="en">EFSD and Lilly Young Investigator Research Award (2025–2026).</span><span lang="es">Premio EFSD y Lilly para Investigadores Jóvenes (2025–2026).</span></p>
+</div></div></section>
+
+<section class="view" id="v-publications"><div class="band"><div class="wrap">
+  <h1><span lang="en">Publications</span><span lang="es">Publicaciones</span></h1>
+  <p><span lang="en">Selected publications. For the full and up-to-date list, see</span><span lang="es">Publicaciones seleccionadas. Para la lista completa y actualizada, consulte</span> <a href="https://orcid.org/0000-0001-5371-227X">ORCID 0000-0001-5371-227X</a>.</p>
+  <h2><span lang="en">Highlights</span><span lang="es">Destacadas</span></h2>
+  <div class="hl" id="hl"></div>
+  <h2><span lang="en">All publications</span><span lang="es">Todas las publicaciones</span></h2>
+  <ol class="pubs" id="pubs"></ol>
+</div></div></section>
+
+<section class="view" id="v-team"><div class="band"><div class="wrap">
+  <h1><span lang="en">Team</span><span lang="es">Equipo</span></h1>
+  <div class="team">
+    <img src="img/portrait.jpg" alt="Dr. Ever Espino-Gonzalez">
+    <div>
+      <h2>Dr. Ever Espino-Gonzalez</h2>
+      <div class="kicker"><span lang="en">Principal Investigator</span><span lang="es">Investigador Principal</span></div>
+      <p lang="en">Ever leads the group at the Institute for Obesity Research, Tecnológico de Monterrey, since November 2025. After training in exercise biology in Mexico, Ever completed a PhD in Biomedical Sciences at the University of Leeds (UK) on muscle weakness in heart failure, and was a postdoctoral researcher at the University of Copenhagen (Denmark) studying muscle regeneration in diabetes. Ever holds the EFSD and Lilly Young Investigator Research Award.</p>
+      <p lang="es">Ever dirige el grupo en el Instituto de Investigación sobre Obesidad del Tecnológico de Monterrey desde noviembre de 2025. Se formó en biología del ejercicio en México, obtuvo un doctorado en Ciencias Biomédicas en la Universidad de Leeds (Reino Unido) sobre la debilidad muscular en la insuficiencia cardiaca, y fue investigador posdoctoral en la Universidad de Copenhague (Dinamarca), donde estudió la regeneración muscular en la diabetes. Es acreedor del Premio EFSD y Lilly para Investigadores Jóvenes.</p>
+      <p><a href="mailto:ever.eg@tec.mx">ever.eg@tec.mx</a> · <a href="https://orcid.org/0000-0001-5371-227X">ORCID</a></p>
+      <h3 style="margin-top:32px"><span lang="en">Lab members</span><span lang="es">Integrantes</span></h3>
+      <p class="note"><span lang="en">Coming soon. Interested in joining?</span><span lang="es">Próximamente. ¿Te interesa unirte?</span> <a href="#join"><span lang="en">See open positions</span><span lang="es">Ver vacantes</span></a></p>
+    </div>
+  </div>
+</div></div></section>
+
+<section class="view" id="v-join"><div class="band"><div class="wrap">
+  <h1><span lang="en">Join us</span><span lang="es">Únete</span></h1>
+  <p lang="en">We welcome motivated scientists who want to understand muscle and metabolic health. If no open position fits but you are interested in our work, email Ever with your CV and a short note on your research interests.</p>
+  <p lang="es">Buscamos científicos motivados que quieran entender la salud muscular y metabólica. Si ninguna vacante se ajusta pero te interesa nuestro trabajo, escribe a Ever con tu CV y una breve nota sobre tus intereses de investigación.</p>
+  <div class="job">
+    <span class="tag"><span lang="en">Open position</span><span lang="es">Vacante abierta</span></span>
+    <h2 lang="en">Fully funded postdoctoral position: multiscale integration of single-nucleus transcriptomics and population genomics to study muscle mass and metabolic health in the Mexican population</h2>
+    <h2 lang="es">Posición posdoctoral con financiamiento completo: integración multiescala de transcriptómica de núcleo único y genómica poblacional para estudiar la masa muscular y la salud metabólica en la población mexicana</h2>
+    <p lang="en">The Espino-Gonzalez Lab at the Institute for Obesity Research, Tecnológico de Monterrey (Mexico), invites applications for a fully funded one-year postdoctoral position, extendable to two years.</p>
+    <p lang="es">El Laboratorio Espino-Gonzalez del Instituto de Investigación sobre Obesidad, Tecnológico de Monterrey (México), invita a postularse a una posición posdoctoral con financiamiento completo por un año, extensible a dos.</p>
+    <dl lang="en">
+      <dt>Project</dt><dd>Skeletal muscle is a key regulator of metabolic health and resilience to chronic disease. The project will integrate single-nucleus RNA sequencing (snRNA-seq) of skeletal muscle with population genomics to identify the cellular and genetic determinants of muscle mass and metabolic health in the Mexican population.</dd>
+      <dt>What we offer</dt><dd>Competitive salary, high-performance computing and state-of-the-art facilities. An international environment with collaborators at INCMNSZ (Mexico), UNAM (Mexico), the University of Leeds (UK) and the Novo Nordisk Foundation Center for Basic Metabolic Research (Denmark). A unique combination of preliminary snRNA-seq data, muscle biopsies from Mexican participants, and large-scale genomic cohorts (oriGen and MetSx).</dd>
+      <dt>Candidate profile</dt><dd>Training or interest in single-cell genomics, statistical genetics, computational biology, and metabolic or muscle biology. Experience with snRNA-seq, GWAS, large datasets, and R or Python is highly desirable.</dd>
+      <dt>How to apply</dt><dd>Send a CV, a brief research statement and two referees' contact details to <a href="mailto:ever.eg@tec.mx">ever.eg@tec.mx</a>.</dd>
+    </dl>
+    <dl lang="es">
+      <dt>Proyecto</dt><dd>El músculo esquelético es un regulador clave de la salud metabólica y de la resistencia a enfermedades crónicas. El proyecto integrará la secuenciación de ARN de núcleo único (snRNA-seq) del músculo esquelético con la genómica poblacional para identificar los determinantes celulares y genéticos de la masa muscular y la salud metabólica en la población mexicana.</dd>
+      <dt>Ofrecemos</dt><dd>Salario competitivo, cómputo de alto rendimiento e instalaciones de vanguardia. Un entorno internacional con colaboradores en el INCMNSZ (México), la UNAM (México), la Universidad de Leeds (Reino Unido) y el Centro de Investigación Metabólica Básica de la Fundación Novo Nordisk (Dinamarca). Una combinación única de datos preliminares de snRNA-seq, biopsias musculares de participantes mexicanos y grandes cohortes genómicas (oriGen y MetSx).</dd>
+      <dt>Perfil</dt><dd>Formación o interés en genómica de célula única, genética estadística, biología computacional y biología metabólica o muscular. Se valorará mucho la experiencia con snRNA-seq, GWAS, grandes bases de datos y R o Python.</dd>
+      <dt>Cómo postularte</dt><dd>Envía tu CV, una breve declaración de investigación y los datos de contacto de dos referencias a <a href="mailto:ever.eg@tec.mx">ever.eg@tec.mx</a>.</dd>
+    </dl>
+  </div>
+</div></div></section>
+
+<section class="view" id="v-news"><div class="band"><div class="wrap">
+  <h1><span lang="en">News &amp; Highlights</span><span lang="es">Noticias y destacados</span></h1>
+  <p lang="en">News from the lab and highlights of exciting discoveries in muscle and metabolism research.</p>
+  <p lang="es">Noticias del laboratorio y lo más destacado de los descubrimientos en investigación sobre músculo y metabolismo.</p>
+  <article class="post" style="margin-top:32px">
+    <div class="meta">2026 · <span lang="en">Lab news · New paper</span><span lang="es">Noticias del laboratorio · Nuevo artículo</span></div>
+    <h2 lang="en">New paper in Cell Reports: how NAD+ metabolism shapes muscle function through ADP-ribosylation</h2>
+    <h2 lang="es">Nuevo artículo en Cell Reports: cómo el metabolismo del NAD+ influye en la función muscular a través de la ADP-ribosilación</h2>
+    <p lang="en">Our newest publication, in <i>Cell Reports</i> (2026), explores the link between NAD+ and skeletal muscle function. NAD+ is a molecule at the heart of cellular energy metabolism. Cells also use it to attach small chemical tags, called ADP-ribose, to proteins, which changes how those proteins work. This process, ADP-ribosylation, is emerging as an important way that NAD+ levels can influence muscle health.</p>
+    <p lang="es">Nuestra publicación más reciente, en <i>Cell Reports</i> (2026), explora la relación entre el NAD+ y la función del músculo esquelético. El NAD+ es una molécula central del metabolismo energético de la célula. Las células también lo usan para añadir pequeñas marcas químicas, llamadas ADP-ribosa, a las proteínas, lo que cambia su funcionamiento. Este proceso, la ADP-ribosilación, está surgiendo como una vía importante por la que los niveles de NAD+ pueden influir en la salud muscular.</p>
+    <div class="cite">Yonamine CY, <b>Espino-Gonzalez E</b>, Aguilar Lozano SP, Treebak JT. From NAD+ metabolism to skeletal muscle function: The emerging role of ADP-ribosylation. <i>Cell Rep.</i> 2026. <a href="https://www.cell.com/cell-reports/fulltext/S2211-1247(26)00944-7"><span lang="en">Read the article</span><span lang="es">Leer el artículo</span></a></div>
+  </article>
+</div></div></section>
+
+<section class="view" id="v-contact"><div class="band"><div class="wrap">
+  <h1><span lang="en">Contact</span><span lang="es">Contacto</span></h1>
+  <div class="contact">
+    <div><b>Email / Correo</b><a href="mailto:ever.eg@tec.mx">ever.eg@tec.mx</a></div>
+    <div><b>ORCID</b><a href="https://orcid.org/0000-0001-5371-227X">0000-0001-5371-227X</a></div>
+    <div><b><span lang="en">Address</span><span lang="es">Dirección</span></b><span lang="en">Institute for Obesity Research, Tecnológico de Monterrey, Monterrey, Nuevo León, Mexico</span><span lang="es">Instituto de Investigación sobre Obesidad, Tecnológico de Monterrey, Monterrey, Nuevo León, México</span></div>
+  </div>
+</div></div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <div><span lang="en">Institute for Obesity Research · Tecnológico de Monterrey</span><span lang="es">Instituto de Investigación sobre Obesidad · Tecnológico de Monterrey</span></div>
+  <div>© 2026 Espino-Gonzalez Lab · <a href="mailto:ever.eg@tec.mx" style="color:#fff">ever.eg@tec.mx</a></div>
+</div></footer>
+
+<script>
+{
+const T=[
+ ["Muscle regeneration in diabetes","How diabetes impairs muscle stem cells and repair after injury, and how to restore it.","Regeneración muscular en la diabetes","Cómo la diabetes afecta a las células madre musculares y la reparación tras una lesión, y cómo restaurarla."],
+ ["Macrophage heterogeneity and intercellular communication during skeletal muscle regeneration","Macrophages are immune cells that clear damaged tissue and send signals that guide muscle stem cells. We study how different types of macrophages talk to other cells in muscle to drive successful repair.","Heterogeneidad de macrófagos y comunicación intercelular durante la regeneración del músculo esquelético","Los macrófagos son células inmunitarias que eliminan el tejido dañado y envían señales que guían a las células madre musculares. Estudiamos cómo los distintos tipos de macrófagos se comunican con otras células del músculo para lograr una reparación exitosa."],
+ ["Multiscale integration of single-nucleus transcriptomics and population genomics to investigate the cellular and genetic determinants of muscle mass and metabolic health in the Mexican population","We combine single-nucleus RNA sequencing of human muscle biopsies with large genomic cohorts to find which cell types and genetic variants shape muscle mass and metabolic health in Mexicans.","Integración multiescala de transcriptómica de núcleo único y genómica poblacional para investigar los determinantes celulares y genéticos de la masa muscular y la salud metabólica en la población mexicana","Combinamos la secuenciación de ARN de núcleo único de biopsias de músculo humano con grandes cohortes genómicas para identificar qué tipos celulares y variantes genéticas influyen en la masa muscular y la salud metabólica de los mexicanos."],
+ ["From exercise to drug development: resistance exercise-induced circulating proteins as therapeutic targets for muscle atrophy","Strength training releases proteins into the blood. We identify those that protect muscle and test them as targets for new treatments against muscle loss.","Del ejercicio al desarrollo de fármacos: proteínas circulantes inducidas por el ejercicio de fuerza como blancos terapéuticos para la atrofia muscular","El entrenamiento de fuerza libera proteínas a la sangre. Identificamos las que protegen al músculo y las evaluamos como blancos para nuevos tratamientos contra la pérdida muscular."],
+ ["Microorganisms from the Nicoya Blue Zone: design of next-generation probiotics for muscle health and longevity promotion","Nicoya, in Costa Rica, is one of the world's Blue Zones, where people live unusually long lives. We study microorganisms from this region to design probiotics that support muscle health and healthy ageing. In collaboration with Dr. José Manuel Villalobos Escobedo.","Microorganismos de la Zona Azul de Nicoya: diseño de probióticos de nueva generación para la salud muscular y la promoción de la longevidad","Nicoya, en Costa Rica, es una de las Zonas Azules del mundo, donde las personas viven vidas excepcionalmente largas. Estudiamos microorganismos de esta región para diseñar probióticos que favorezcan la salud muscular y un envejecimiento saludable. En colaboración con el Dr. José Manuel Villalobos Escobedo."]
+];
+document.getElementById('themes').innerHTML=T.map(t=>`<div class="theme"><div><h3 lang="en">${t[0]}</h3><h3 lang="es">${t[2]}</h3><p lang="en">${t[1]}</p><p lang="es">${t[3]}</p></div></div>`).join('');
+const C=[["Novo Nordisk Foundation Center for Basic Metabolic Research","University of Copenhagen · Denmark","Universidad de Copenhague · Dinamarca"],["Manchester Metropolitan University","United Kingdom","Reino Unido"],["Universidad Nacional Autónoma de México","Mexico","México"],["Instituto Nacional de Ciencias Médicas y Nutrición Salvador Zubirán","Mexico","México"]];
+document.getElementById('collab').innerHTML=C.map(c=>`<div>${c[0]}<small lang="en">${c[1]}</small><small lang="es">${c[2]}</small></div>`).join('');
+const H=[["Skeletal muscle regeneration in diabetes: from cellular and molecular mechanisms to novel treatments","Cell Metab. 2024","A review of why muscle repairs poorly in diabetes and which treatments could help.","Una revisión de por qué el músculo se repara mal en la diabetes y qué tratamientos podrían ayudar."],["Caloric restriction rejuvenates myofiber growth in heart failure","JACC Basic Transl Sci. 2023","Eating fewer calories restored the ability of muscle fibres to grow in a model of heart failure.","Reducir las calorías restauró la capacidad de crecimiento de las fibras musculares en un modelo de insuficiencia cardiaca."],["Abnormal skeletal muscle blood flow, contractile mechanics, and fibre morphology in a rat model of obese-HFpEF","J Physiol. 2021 · Front cover","In obesity-related heart failure, muscle gets less blood flow and becomes weaker.","En la insuficiencia cardiaca asociada a obesidad, el músculo recibe menos flujo sanguíneo y se debilita."]];
+document.getElementById('hl').innerHTML=H.map(h=>`<div><b>${h[0]}</b><span>${h[1]}</span><p lang="en" style="margin:0">${h[2]}</p><p lang="es" style="margin:0">${h[3]}</p></div>`).join('');
+const me='<b>Espino-Gonzalez E</b>';
+const P=[
+ `Yonamine CY, ${me}, Aguilar Lozano SP, Treebak JT. From NAD+ metabolism to skeletal muscle function: The emerging role of ADP-ribosylation. <i>Cell Rep.</i> 2026.`,
+ `Biswas D, ${me}, et al., Sakamoto K. Common and distinct roles of AMPKγ isoforms in small-molecule activator-stimulated glucose uptake in mouse skeletal muscle. <i>Mol Metab.</i> 2025.`,
+ `${me}, Yonamine CY. Alterations in skeletal muscle morphology related to impaired mechanical efficiency in immobile older adults. <i>J Physiol.</i> 2024;602(10):2161–2163.`,
+ `${me}, et al., Bowen TS. Reply: navigating nutritional nuances in the research of heart failure with preserved ejection fraction. <i>JACC Basic Transl Sci.</i> 2024;9(3):403.`,
+ `${me}, Dalbram E, Mounier R, Gondin J, Farup J, Jessen N, Treebak JT. Skeletal muscle regeneration in diabetes: from cellular and molecular mechanisms to novel treatments. <i>Cell Metab.</i> 2024;36(6):1204–1236.`,
+ `${me}, et al., Bowen TS. Caloric restriction rejuvenates myofiber growth in heart failure. <i>JACC Basic Transl Sci.</i> 2023;9(2):223–240.`,
+ `${me}, Tickle PG, Benson AP, Kissane RWP, Askew GN, Egginton S, Bowen TS. Abnormal skeletal muscle blood flow, contractile mechanics, and fibre morphology in a rat model of obese-HFpEF. <i>J Physiol.</i> 2021;599(3):981–1001.`,
+ `Garnham JO, Roberts LD, ${me}, et al., Witte KK. Chronic heart failure with diabetes mellitus is characterized by a severe skeletal muscle pathology. <i>J Cachexia Sarcopenia Muscle.</i> 2019;11(2):394–404.`,
+ `${me}, et al., Enríquez-Leal MC. The influence of an amaranth-based beverage on cycling performance: a pilot study. <i>Biotecnia.</i> 2018;20(2):31–36.`,
+ `${me}, Muñoz-Daw MJ, Candia-Lujan R. Effects of ingesting carbohydrate-protein supplements during exercise on endurance performance: a systematic review. <i>Nutr Hosp.</i> 2015;32(5):1926–1935.`];
+document.getElementById('pubs').innerHTML=P.map(p=>`<li>${p}</li>`).join('');
+
+const root=document.documentElement;
+const setL=l=>{root.dataset.l=l;root.lang=l;try{localStorage.setItem('lab-lang',l)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem('lab-lang')}catch(e){}
+setL(saved||((navigator.language||'').startsWith('es')?'es':'en'));
+document.getElementById('lang').addEventListener('click',()=>setL(root.dataset.l==='en'?'es':'en'));
+
+const views=['home','research','publications','team','join','news','contact'];
+const show=()=>{const h=location.hash.slice(1);const v=views.includes(h)?h:'home';
+ for(const s of document.querySelectorAll('section.view'))s.classList.toggle('on',s.id==='v-'+v);
+ for(const a of document.querySelectorAll('#nav a'))a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+v);
+ window.scrollTo(0,0)};
+window.addEventListener('hashchange',show);show();
+}
+</script>
+</body>
+</html>
